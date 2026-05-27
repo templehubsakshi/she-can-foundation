@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>She Can Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Epilogue',sans-serif;background:#faf7f2;color:#1a1208;line-height:1.6}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;background:#faf7f2;border-bottom:1px solid #e8e0d0;position:sticky;top:0;z-index:100}
+.logo{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:#1a1208}
+.logo em{font-style:italic;color:#c85a2a}
+.nav-links{display:flex;gap:28px}
+.nav-links a{text-decoration:none;color:#6b5c44;font-size:13.5px;transition:color .2s}
+.nav-links a:hover{color:#c85a2a}
+.nav-btn{background:#1a1208;color:#faf7f2;border:none;padding:9px 20px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s}
+.nav-btn:hover{background:#c85a2a}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.hero-left{padding:72px 52px;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{display:inline-block;background:#f0e8da;color:#8a6840;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:2px;margin-bottom:28px}
+h1{font-family:'Fraunces',serif;font-size:clamp(44px,5.5vw,72px);font-weight:700;line-height:1.06;letter-spacing:-2px;color:#1a1208;margin-bottom:24px}
+h1 em{font-style:italic;color:#c85a2a}
+.hero-p{font-size:16px;color:#6b5c44;max-width:400px;line-height:1.75;margin-bottom:36px;font-weight:300}
+.hero-actions{display:flex;gap:14px;align-items:center}
+.btn-main{background:#c85a2a;color:#fff;border:none;padding:14px 28px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .25s}
+.btn-main:hover{background:#a8421a;transform:translateY(-1px)}
+.btn-ghost{background:none;border:1.5px solid #c8b89a;color:#6b5c44;padding:13px 24px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:14px;cursor:pointer;transition:all .25s}
+.btn-ghost:hover{border-color:#c85a2a;color:#c85a2a}
+.hero-right{background:#d4c4b0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:48px}
+.hero-circle{width:120px;height:120px;border-radius:50%;background:#c85a2a;display:flex;align-items:center;justify-content:center;font-size:48px}
+.hero-quote{font-family:'Fraunces',serif;font-size:22px;font-style:italic;color:#5a3a1a;text-align:center;line-height:1.4}
+.hero-quote-sub{font-size:13px;color:#8a6840;text-align:center;font-weight:300}
+
+.ticker{background:#1a1208;color:#faf7f2;padding:13px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 18s linear infinite}
+.ticker-inner span{margin:0 48px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#c8b89a}
+.ticker-inner span b{color:#c85a2a}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#1a1208}
+.stat{padding:36px 28px;border-right:1px solid #2a2010}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Fraunces',serif;font-size:40px;font-weight:700;color:#faf7f2;line-height:1}
+.stat-n em{font-style:italic;color:#c85a2a}
+.stat-l{font-size:12px;color:#8a7050;text-transform:uppercase;letter-spacing:1.5px;margin-top:8px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e8e0d0}
+.about-left{padding:72px 52px;border-right:1px solid #e8e0d0}
+.about-right{padding:72px 52px;background:#f2ece2}
+.section-label{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#c85a2a;font-weight:500;margin-bottom:20px}
+h2{font-family:'Fraunces',serif;font-size:clamp(28px,3.5vw,42px);font-weight:600;line-height:1.15;letter-spacing:-1px;color:#1a1208;margin-bottom:20px}
+h2 em{font-style:italic;color:#c85a2a}
+.body-text{font-size:15px;color:#6b5c44;line-height:1.8;font-weight:300;margin-bottom:16px}
+.points{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+.point{display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid #e8e0d0}
+.point:last-child{border-bottom:none;padding-bottom:0}
+.point-num{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:#e0ceb8;line-height:1;flex-shrink:0;width:32px}
+.point-title{font-weight:500;font-size:14px;color:#1a1208;margin-bottom:4px}
+.point-desc{font-size:13px;color:#8a6840;line-height:1.6;font-weight:300}
+
+.form-section{padding:72px 52px;background:#faf7f2;border-top:1px solid #e8e0d0}
+.form-inner{max-width:680px;margin:0 auto}
+.form-box{background:#fff;border:1px solid #e8e0d0;border-radius:8px;padding:40px;margin-top:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fg{margin-bottom:22px}
+label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1.5px;color:#8a6840;font-weight:500;margin-bottom:8px}
+input,textarea,select{width:100%;background:#faf7f2;border:1px solid #e0d4c0;color:#1a1208;padding:11px 14px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:14px;outline:none;transition:border-color .2s;font-weight:300}
+input:focus,textarea:focus,select:focus{border-color:#c85a2a;background:#fff}
+input::placeholder,textarea::placeholder{color:#b8a888}
+textarea{resize:vertical;min-height:110px}
+select option{background:#fff}
+.submit-btn{width:100%;background:#1a1208;color:#faf7f2;border:none;padding:14px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .25s;margin-top:6px;letter-spacing:.5px}
+.submit-btn:hover{background:#c85a2a}
+.err{color:#c85a2a;font-size:12.5px;margin-bottom:10px;display:none}
+.success{display:none;text-align:center;padding:48px 20px}
+.success-line{width:48px;height:2px;background:#c85a2a;margin:0 auto 28px}
+.success-h{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:#1a1208;margin-bottom:12px}
+.success-p{color:#6b5c44;font-size:15px;font-weight:300;line-height:1.7;max-width:340px;margin:0 auto 28px}
+.back-btn{background:none;border:1.5px solid #c8b89a;color:#6b5c44;padding:10px 22px;border-radius:4px;font-family:'Epilogue',sans-serif;font-size:13px;cursor:pointer;transition:all .2s}
+.back-btn:hover{border-color:#c85a2a;color:#c85a2a}
+
+footer{background:#1a1208;color:#faf7f2;padding:52px 52px 28px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{font-family:'Fraunces',serif;font-size:22px;font-weight:700;margin-bottom:12px}
+.footer-brand em{font-style:italic;color:#c85a2a}
+.footer-desc{font-size:13px;color:#6b5840;line-height:1.7;font-weight:300;max-width:260px}
+.footer-col-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c85a2a;margin-bottom:16px;font-weight:500}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:#8a7050;text-decoration:none;font-size:13.5px;font-weight:300;transition:color .2s}
+.footer-links a:hover{color:#faf7f2}
+.footer-bottom{border-top:1px solid #2a2010;padding-top:20px;display:flex;justify-content:space-between}
+.copy{font-size:12px;color:#4a3820}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:300px}
+  .hero-left{padding:48px 24px}
+  .about{grid-template-columns:1fr}
+  .about-left{border-right:none;border-bottom:1px solid #e8e0d0;padding:48px 24px}
+  .about-right{padding:48px 24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:none;border-bottom:1px solid #2a2010}
+  .form-section{padding:48px 24px}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  footer{padding:40px 24px 20px}
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">She <em>Can</em> Foundation</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Programs</a>
+    <a href="#contact">Volunteer</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Involved</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Youth-Driven NGO · Since 2020</span>
+    <h1>Every girl<br>deserves a<br><em>chance</em> to grow.</h1>
+    <p class="hero-p">She Can Foundation creates real opportunities for young women through education, digital skills, and community programs — without pressure or unrealistic expectations.</p>
+    <div class="hero-actions">
+      <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Our Mission</button>
+      <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn more</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-circle">👩‍💻</div>
+    <div class="hero-quote">"Talent is not<br>defined by experience"</div>
+    <div class="hero-quote-sub">— She Can Foundation</div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Education <b>·</b> Empowerment</span>
+    <span>Digital Skills <b>·</b> Community Impact</span>
+    <span>5000+ Lives Changed <b>·</b> 120+ Volunteers</span>
+    <span>Remote Internships <b>·</b> Real Experience</span>
+    <span>Education <b>·</b> Empowerment</span>
+    <span>Digital Skills <b>·</b> Community Impact</span>
+    <span>5000+ Lives Changed <b>·</b> 120+ Volunteers</span>
+    <span>Remote Internships <b>·</b> Real Experience</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">5<em>K+</em></div><div class="stat-l">Lives Impacted</div></div>
+  <div class="stat"><div class="stat-n">120<em>+</em></div><div class="stat-l">Active Volunteers</div></div>
+  <div class="stat"><div class="stat-n">30<em>+</em></div><div class="stat-l">Programs Run</div></div>
+  <div class="stat"><div class="stat-n">15<em>+</em></div><div class="stat-l">Cities Reached</div></div>
+</div>
+
+<div class="about" id="about">
+  <div class="about-left">
+    <div class="section-label">About Us</div>
+    <h2>We believe in <em>fair</em> chances — not filtered ones.</h2>
+    <p class="body-text">She Can Foundation is a youth-driven NGO working towards creating opportunities, awareness, and positive social impact through education, digital initiatives, and community-driven programs.</p>
+    <p class="body-text">We genuinely understand that many students struggle to find opportunities where they can learn practical skills, build confidence, and gain experience without pressure.</p>
+    <button class="btn-main" style="margin-top:8px" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Volunteer with us</button>
+  </div>
+  <div class="about-right">
+    <div class="section-label">What we stand for</div>
+    <div class="points">
+      <div class="point"><div class="point-num">01</div><div><div class="point-title">Education First</div><div class="point-desc">Access to quality learning and mentorship for every student, regardless of background.</div></div></div>
+      <div class="point"><div class="point-num">02</div><div><div class="point-title">Digital Empowerment</div><div class="point-desc">Teaching practical tech skills — Frontend, Full Stack, Web Dev — that open real career doors.</div></div></div>
+      <div class="point"><div class="point-num">03</div><div><div class="point-title">Community Driven</div><div class="point-desc">A supportive network of changemakers across India working toward lasting social impact.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="form-section" id="contact">
+  <div class="form-inner">
+    <div class="section-label">Contact & Apply</div>
+    <h2 style="margin-bottom:0">Get in <em>touch</em></h2>
+    <div class="form-box">
+      <div id="form-content">
+        <div class="form-row">
+          <div class="fg">
+            <label>Full Name</label>
+            <input id="f-name" placeholder="Your full name"/>
+          </div>
+          <div class="fg">
+            <label>Email Address</label>
+            <input id="f-email" type="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="fg">
+          <label>I am interested in</label>
+          <select id="f-role">
+            <option value="">Choose an option...</option>
+            <option>Frontend Development Internship</option>
+            <option>Full Stack Development Internship</option>
+            <option>Web Development Internship</option>
+            <option>Volunteering</option>
+            <option>Collaboration / Partnership</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea id="f-msg" placeholder="Tell us about yourself and why you'd like to join She Can Foundation..."></textarea>
+        </div>
+        <div class="err" id="f-err">Please fill in all fields before submitting.</div>
+        <button class="submit-btn" onclick="submitForm()">Send Message</button>
+      </div>
+
+      <div class="success" id="f-success">
+        <div class="success-line"></div>
+        <div class="success-h">Form Submitted Successfully</div>
+        <p class="success-p">Thank you for reaching out to She Can Foundation. We've received your message and will get back to you within 2–3 business days.</p>
+        <button class="back-btn" onclick="resetForm()">Send another message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">She <em>Can</em> Foundation</div>
+      <div class="footer-desc">Youth-driven. Community-powered. Impact-focused. Creating real opportunities for young women across India.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Programs</a>
+        <a href="#contact">Volunteer</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programs</div>
+      <div class="footer-links">
+        <a href="#">Tech Internships</a>
+        <a href="#">Digital Literacy</a>
+        <a href="#">Community Projects</a>
+        <a href="#">Mentorship</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© 2025 She Can Foundation. All rights reserved.</div>
+    <div class="copy">Built with purpose.</div>
+  </div>
+</footer>
+
+<script>
+function submitForm(){
+  const n=document.getElementById('f-name').value.trim();
+  const e=document.getElementById('f-email').value.trim();
+  const r=document.getElementById('f-role').value;
+  const m=document.getElementById('f-msg').value.trim();
+  const err=document.getElementById('f-err');
+  if(!n||!e||!r||!m){err.style.display='block';return}
+  err.style.display='none';
+  document.getElementById('form-content').style.display='none';
+  document.getElementById('f-success').style.display='block';
+}
+function resetForm(){
+  ['f-name','f-email','f-msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-role').value='';
+  document.getElementById('form-content').style.display='block';
+  document.getElementById('f-success').style.display='none';
+}
+</script>
+</body>
+</html>
